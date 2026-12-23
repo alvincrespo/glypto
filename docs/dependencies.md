@@ -70,14 +70,15 @@ used to pin, and why this kept happening.
 `package.json` declares:
 
 ```json
-"engines": { "node": ">=24.4.0" }
+"engines": { "node": "^24.15.0 || >=26.0.0" }
 ```
 
-That is a _runtime_ contract for people installing the published CLI, and
-24.4.0 is a perfectly fine version to _run_ glypto on. It says nothing about
-which npm is fit to _generate_ a lockfile, and 24.4.0 ships npm 11.4.2, which is
-below the floor. Raising `engines` would lock out end users for a problem that
-only affects contributors, so the version pins carry that job instead:
+That is a _runtime_ contract for people installing the published CLI. It follows
+the Node versions our runtime dependencies support — currently set by jsdom 30 —
+not which npm is fit to _generate_ a lockfile. Node 24.15.0 happens to ship an
+npm above the floor, but npm only warns on an `engines` mismatch by default, so
+an older Node can still rewrite the lockfile and strip `libc`. The version pins
+carry that job instead:
 
 | File            | Value  | Read by                     |
 | --------------- | ------ | --------------------------- |

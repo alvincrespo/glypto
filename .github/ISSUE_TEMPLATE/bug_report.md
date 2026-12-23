@@ -23,7 +23,7 @@ A clear and concise description of what actually happened.
 
 ## Environment
 - OS: [e.g. macOS 14.0, Ubuntu 22.04]
-- Node.js version: [e.g. 24.4.0]
+- Node.js version: [e.g. 24.15.0]
 - Glypto version: [e.g. 0.1.0]
 
 ## Sample Input

@@ -26,7 +26,7 @@ Group results into four sections. For each check, print a single line `✓` or `
 
 - **`version` matches arg** — if user passed a version, `package.json.version` should equal it. If they don't match, point out the mismatch; either the user forgot to bump or passed the wrong arg.
 - **`repository.url` is set and matches the GitHub remote** — read `git config --get remote.origin.url` (normalize SSH↔HTTPS), compare to `package.json.repository.url`. Mismatch breaks the npm provenance attestation with a 422.
-- **`engines.node` exists** — Trusted Publishing isn't affected by this, but glypto specifically declared `engines.node: ">=24.4.0"` in v0.2.0 and shouldn't regress.
+- **`engines.node` exists** — Trusted Publishing isn't affected by this, but glypto declares `engines.node: "^24.15.0 || >=26.0.0"` (the range jsdom 30 supports on Node 24+) and shouldn't regress.
 
 ### 3. release.yml (`.github/workflows/release.yml`)
 
