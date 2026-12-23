@@ -29,8 +29,8 @@ nvm use    # reads .nvmrc -> latest 24.x
 npm below 11.11.0 silently strips `libc` metadata from the lockfile, which npm
 needs to select the right prebuilt native binaries on musl vs glibc systems. The
 earliest Node 24 shipping a new enough npm is 24.14.1, so `nvm use` (latest
-24.x) is the safe choice — note that satisfying the `engines` floor of
-`>=24.4.0` is **not** sufficient.
+24.x) is the safe choice. Do not rely on `engines` (`^24.15.0 || >=26.0.0`) to
+enforce this: npm only warns on a mismatch by default.
 
 After regenerating, check `git diff --stat package-lock.json`. If the diff is
 much larger than the change you intended, the wrong npm was used: run

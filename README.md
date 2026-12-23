@@ -379,7 +379,7 @@ All TypeScript interfaces are located in `src/types.ts`:
 
 ## Requirements
 
-- Node.js 24.4.0+ (specified in `.node-version`)
+- Node.js 24.15.0+ (24.x) or 26.0.0+ — Node 25 is not supported
 - TypeScript 5.0+
 
 ## License
