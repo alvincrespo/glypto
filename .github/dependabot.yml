@@ -17,10 +17,11 @@ updates:
       prefix: "deps"
       include: "scope"
     ignore:
-      # typescript-eslint caps its TypeScript peer range at <6.1.0 and refuses to
-      # load on TypeScript 7, so newer versions break `npm ci` and linting. Remove
-      # this once it supports TypeScript 7:
-      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      # typescript-eslint needs TypeScript 6 installed as `typescript` (peer range
+      # <6.1.0) and throws on load if that package is TypeScript 7, so newer
+      # versions break `npm ci` and linting. Remove this once TypeScript 6 is no
+      # longer required:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/13496
       - dependency-name: "typescript"
         versions: [">=6.1.0"]
     groups:
