@@ -61,7 +61,7 @@
   "dependencies": {
     "chalk": "^6.0.0",
     "commander": "^15.0.0",
-    "jsdom": "^30.0.1"
+    "jsdom": "^31.3.0"
   },
   "engines": {
     "node": "^24.15.0 || >=26.0.0"
